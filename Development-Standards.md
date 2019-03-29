@@ -1,5 +1,5 @@
-1. Branch 'master' shall only be modified by pulling from branch 'develop.'
-1. Branch 'develop' may modified directly, though it is preferable to open a new feature/hotfix branch then merge that branch into 'develop' when complete. Once tested merge develop into master for release.
+1. Branch `<master>` shall only be modified by pulling from branch `<develop>`.
+1. Branch `<develop>` may modified directly, though it is preferable to open a new `<feature>`/`<hotfix>` branch then merge that branch into `<develop>` when complete. Once tested merge develop into master for release.
 1. General coding session steps:
    1. Open MS Project
    1. Open gitVBA dialog
