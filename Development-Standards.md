@@ -1,0 +1,1 @@
+1. Branch 'master' shall only be modified by pulling from branch 'develop.'
