@@ -3,6 +3,7 @@
 1. General coding session steps:
    1. Open MS Project
    1. Open gitVBA dialog
+   1. Create a new (feature|hotfix) branch; prefix with f- or h- accordingly.
    1. Open coding session: run **Checkout** to import modules from develop (or feature, or hotfix) branch into Global.MPT
    1. Develop and test, run **Save and Add** on all project-related modules from time to time.
    1. When complete, **rev the codemodule**, then run a final **Save and Add** to ensure all modifications are staged.
