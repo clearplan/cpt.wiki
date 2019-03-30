@@ -1,3 +1,7 @@
+## Releases
+A Major release in spring, minor release in Autumn, hotfixes in between.
+Release goes to GitHub (with binary attached), then through SharePoint Portal with notifications so people can subscribe.
+
 ## Branching
 After a release (at an offsite) the master is locked down for feature improvements; only hotfixes are applied to `<master>`; the `<develop>` branch becomes the next release candidate; features a developed in their own branch and merged in when review and approval is complete by both contributors.
 
