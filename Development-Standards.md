@@ -1,5 +1,8 @@
+## Branching
+After a release (at an offsite) the master is locked down for feature improvements; only hotfixes are applied to `<master>`; the `<develop>` branch becomes the next release candidate; features a developed in their own branch and merged in when review and approval is complete by both contributors.
+
 1. Branch `<master>` shall only be modified by pulling from branch `<develop>`.
-1. Branch `<develop>` may modified directly, though it is preferable to open a new `<feature>`/`<hotfix>` branch then merge that branch into `<develop>` when complete. Once tested merge develop into master for release.
+1. Branch `<develop>` may be modified directly, though it is preferable to open a new `<feature>`/`<hotfix>` branch then merge that branch into `<develop>` when complete. Once fully tested merge develop into master for release 6 month release.
 1. General coding session steps:
    1. Open MS Project
    1. Open gitVBA dialog
