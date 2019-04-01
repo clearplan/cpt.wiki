@@ -1,3 +1,8 @@
+## Contents
+1. [Releases](#releases)
+1. [Branching](#branching)
+1. [Upgrades](#upgrades)
+
 ## Releases
 A Major release in spring, minor release in Autumn, hotfixes in between.
 Release goes to GitHub (with binary attached), then through SharePoint Portal with notifications so people can subscribe.
@@ -18,3 +23,7 @@ After a release (at an offsite) the master is locked down for feature improvemen
    1. Commit your changes to the working directory.
    1. **Close Session** to remove project-related modules from Global.MPT.
    1. Submit a pull request to review before merging 'up' the chain.
+
+## Upgrades
+1. 'Upgrade' is any upgrade, update, hotfix, etc. All basically involve a remove/replace of a CodeModule. The rare exception would be the ThisProject code which must be handled very carefully.
+1. Upgrades can be applied to everything except the cptUpgrades_frm.frm. Update the cptUpgrades_frm.frm using the cptPatch_bas.bas.
