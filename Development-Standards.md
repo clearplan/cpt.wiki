@@ -101,7 +101,7 @@ After a release (at an offsite) the `master` branch is locked down for `feature`
    1. Manually update `CurrentVersions.xml` **and stage it**. 
    1. Commit your changes to the working directory, adding a descriptive commit comment. example:
  
-        `git commit -m 'issue30 resolved - now it does the dishes too'`
+        `git commit -m 'issue #30 resolved - now it does the dishes too'`
    1. **Close Session** to remove project-related modules from Global.MPT.
    1. Submit a pull request to review before merging 'up' the chain.
 
