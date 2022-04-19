@@ -27,16 +27,16 @@ Code should be well commented, such that another person with reasonable VBA codi
     Double | dbl- | dblRemainingWork
     Integer | int- | intFile
     Long | lng- | lngTask, lngTasks
-    Object | obj- (or n/a) | objTask, objWorkbook (Task, Workbook)
+    Object | obj- (o-) | oTask, oWorkbook
     Single | sng- | sngCount
     String | str- | strFileName, strProjectName
     Variant | var- (v-) | vField
 
     Item|Convention
     :---: | ---
-    Applications|Excel = xlApp, PowerPoint = pptApp, Project = pjApp
-    MS Project Objects|Task, Resource, Assignment
-    MS Excel Objects|Workbook = Workbook (or if multple, wbStatus)\n Worksheet = wsStatus, Range = rngStatus, Cell = cStatus, ListObject, PivotTable
+    Applications| oExcel, oPowerPoint, oMSPROJ
+    MS Project Objects| oProject, oTask, oResource, oAssignment
+    MS Excel Objects| oWorkbook, oWorksheet, oRange, oCell, oListObject, oPivotTable
 
 ### SubProcedures
 * All cpt-related SubProcedures and Functions shall be prefixed with `cpt` to distinguish `ours` from `theirs`.
