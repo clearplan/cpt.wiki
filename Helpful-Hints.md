@@ -4,14 +4,20 @@
 1. [Master Project Unique IDs](#master-project-unique-ids)
 
 ### Assignment Unique IDs
-* The displayed Unique ID in the Task Usage view is off by 2^20 (or 1,048,576)<sup>[1](#credit1)</sup>: [displayed assignment UID] = [assignment UID returned via VBA] - 1048576 or [displayed assignment UID] = [assignment UID returned via VBA] - (2 ^ 20). Note that in 64 bit versions of Office VBA, exponents must be written as `2 ^ 20` (note spacing) and not `2^20`<sup>[2](#credit2)</sup>.
+* The displayed Assignment Unique ID in the Task Usage view is off by 2^20 (or 1,048,576)<sup>[1](#credit1)</sup>: `[displayed assignment UID] = [assignment UID returned via VBA] - 1048576` or `[displayed assignment UID] = [assignment UID returned via VBA] - (2 ^ 20)`. Note that in 64 bit versions of Office VBA, exponents must be written as `2 ^ 20` (note spacing) and not `2^20`<sup>[2](#credit2)</sup>.
+* Oddly, in a standalone project file, you can reference a particular Assignment in VBA using either the displayed UID or the UID returned via VBA. 
+* Further, and incredibly, you can pass _any Assignment UID_ to the Assignments object _of any other task in the file_ and manipulate the values. (This confirms earlier suspicions that Assignments are stored as a separate object/table/collection in a normalized RDBMS, but that object/table/collection is not directly exposed via VBA.)
 
 <a name="credit1">1</a>: https://stackoverflow.com/a/42334614/3481213
 
 <a name="credit2">2</a>: https://stackoverflow.com/questions/51264287/vba-power-operator-not-working-as-expected-in-64-bit-vba
 
 ### Assignment Unique IDs in a Master Project
-* TBD
+* The displayed assignment UID in a master project is the result of the formula: `[master assignment UID] = (([inserted project summary UID] + 1) * 4194304) + [source assignment UID]`
+* The [inserted project summary UID] can be derived: `lngInsertedUID = ActiveProject.Subprojects(oTask.Project).InsertedProjectSummary.UniqueID` where `oTask` is the parent of the `oAssignment` under scrutiny. 
+* The [source assignment UID] can be derived by: `lngAssignmentSourceUID = [displayed assignment UID] Mod 4194304` or, if you're extracting the Assignment UID by VBA, `lngAssignmentSourceUID = oTask.Assignments(1).UniqueID - (2 ^ 20)`.
+* The Assignment UID returned by VBA is high by 1,048,576 (or 2^20) but is the same whether in the standalone project or the master project. _However_, in a master project, you cannot reference a particular Assignment in VBA using the UID returned by VBA. It must be referenced by the displayed [master assignment UID].
+* The [master assignment UID] can then be calculated: `[master assignment UID] = ((lngInsertedUID + 1) * 4194304) + lngAssignmentSourceUID` - and it is this value that must be passed to `oTask.Assignments.UniqueID(lngAssignmentMasterUID)` in order to operate on a particular assignment with certainty that you're targeting the exact Assignment in view.
 
 ### Master Project Unique IDs
 * The displayed Unique ID in a master project is the result of the formula:
