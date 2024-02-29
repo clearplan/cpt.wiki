@@ -61,3 +61,5 @@ If oLink.To.Guid = oTask.Guid Then 'limit to predecessor(s)
 ```
 
 * Now you can execute a `Find` or refer to the Predecessor by its Unique ID _as it exists in the Master Project_ in your code (`ActiveProject.Tasks.UniqueID(lngLinkMasterUID)`). (`EditGoTo` will not work, though, because it relies on a Task's `ID`...which is useless in a Master/Sub situation.)
+
+Interesting note: I heard recently that it was the pre-Deltek MPM (Microframe Project Manager) folks that originally designed how master/subs UIDs worked.
