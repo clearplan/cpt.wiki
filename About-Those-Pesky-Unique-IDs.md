@@ -1,6 +1,3 @@
-_The below is obsolete. Subproject UID must be derived from Subproject Task Masked UID at run-time._
-
-
 ### Table of Contents
 1. [Task Unique IDs](#task-unique-ids)
 1. [Assignment Unique IDs](#assignment-unique-ids)
