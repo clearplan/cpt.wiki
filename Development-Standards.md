@@ -65,7 +65,7 @@ Code should be well commented, such that another person with reasonable VBA codi
 [ [top](#contents) ]
 ## Version Control
 * All modules of a feature shall have the same version. E.g., the if `cptResourceDemand_bas.bas` gets an upgrade then its associated `cptResourceDemand_frm.frm` should receive a version bump as well.
-* We will follow the [Semantic Versioning](https://semver.org) strategy: `[0-9].[0-9].[0-9]` = `[major].[minor].[patch]`
+* We will follow the [Semantic Versioning](https://semver.org) strategy: `[0-9]+.[0-9]+.[0-9]+` = `[major].[minor].[patch]`
 
 [ [top](#contents) ]
 ## Releases
