@@ -6,6 +6,7 @@
 
 ### Task Unique IDs
 * The displayed Task Unique ID in a Master/Subproject is the result of "clock math": `([inserted subproject UID] * 4194304) + [task UID native]` - we'll call this the [task UID inserted] as opposed to [task UID native]
+* 4194304 = 2 ^ 22, btw
 * The [task UID native] can thus be derived: `[task UID native] = [task UID inserted] Mod 4194304`
 * The [inserted subproject UID] can thus be derived: `Round(([task UID inserted]-[task UID native])/4194304,1)`
 * HOWEVER, something weird happens when a subproject is inserted, deleted, and later inserted again: the inserted subproject gets a new "Task UID" but the [task UID inserted] values retain the number they got when the subproject was inserted the first time. THEREFORE the inserted subproject UID should always be derived at runtime from an actual [task UID inserted]
