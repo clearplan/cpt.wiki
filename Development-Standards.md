@@ -5,6 +5,7 @@
     1. [SubProcedures](#subprocedures)
     1. [vbComponents](#vbcomponents)
 1. [Structure](#structure)
+1. [Settings](#settings)
 1. [Version Control](#version-control)
 1. [Releases](#releases)
 1. [Branching](#branching)
@@ -25,7 +26,7 @@ Code should be well commented, such that another person with reasonable VBA codi
     Constant | CAPS | BLN_TRAP_ERRORS
     Dates | dt- | dtStatus
     Double | dbl- | dblRemainingWork
-    Integer | int- | intFile
+    Integer | int- | intFile (use Long wherever possible)
     Long | lng- | lngTask, lngTasks
     Object | obj- (o-) | oTask, oWorkbook
     Single | sng- | sngCount
@@ -55,12 +56,29 @@ Code should be well commented, such that another person with reasonable VBA codi
 ![wiki-critical-path.png](https://github.com/AronGahagan/cpt-dev/blob/master/images/wiki-critical-path.PNG)
 
 * So its file path would be [git repo]\[ribbonGroup]\cpt[Feature]_[bas|cls|frm].[bas|cls|frm]:
-
     ```
     [git repo]\Trace\cptCriticalPath_bas.bas
     [git repo]\Trace\cptCriticalPath_frm.frm
     [git repo]\Trace\cptCriticalPath_frm.frx
     ```
+
+[ [top](#contents) ]
+## Settings
+Settings are normally stored in `%USERPROFILE%\cpt-backup\settings\cpt-settings.ini` in the format:
+```
+[Feature]
+Key=Value
+Key=Value
+```
+### Suggested Usage
+- in the case of form options, best to name the key according to its control: e.g., `chkFormat=1`
+- store booleans as 1 (true) or 0 (false)
+- where custom fields are referred to, best to use a composite value (FieldConstant|CustomFieldName) : e.g., `cboCAM=188744096|_CAM` (where "_CAM" is the custom field name for OutlineCode1). Parse at runtime with `Split([value],"|")(0)` for constant and `Split([value],"|")(1)` for custom field name.
+### Helper Functions
+- `cptSaveSetting(strFeature As String, strKey As String, strValue As String) As Boolean`
+- `cptGetSetting(strFeature As String, strKey As String) As Boolean`
+- `cptRenameSetting(strFeature As String, strOldKey As String, strNewKey As String) As Boolean`
+- `cptDeleteSetting(strFeature As String, strKey As String) As Boolean`
 
 [ [top](#contents) ]
 ## Version Control
