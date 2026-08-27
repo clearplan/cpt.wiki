@@ -70,6 +70,15 @@ Settings are normally stored in `%USERPROFILE%\cpt-backup\settings\cpt-settings.
 Key=Value
 Key=Value
 ```
+Example:
+```
+[NetworkBrowser]
+cboSortPredecessorsBy=Total Slack
+cboSortSuccessorsBy=Total Slack
+chkHideInactive=1
+chkSortPredDescending=0
+chkSortSuccDescending=0
+```
 ### Suggested Usage
 - in the case of form options, best to name the key according to its control: e.g., `chkFormat=1`
 - store booleans as 1 (true) or 0 (false)
