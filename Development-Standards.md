@@ -83,6 +83,7 @@ chkSortSuccDescending=0
 - in the case of form options, best to name the key according to its control: e.g., `chkFormat=1`
 - store booleans as 1 (true) or 0 (false)
 - where custom fields are referred to, best to use a composite value (FieldConstant|CustomFieldName) : e.g., `cboCAM=188744096|_CAM` (where "_CAM" is the custom field name for OutlineCode1). Parse at runtime with `Split([value],"|")(0)` for constant and `Split([value],"|")(1)` for custom field name.
+
 ### Helper Functions
 - `cptSaveSetting(strFeature As String, strKey As String, strValue As String) As Boolean`
 - `cptGetSetting(strFeature As String, strKey As String) As Boolean`
@@ -94,7 +95,7 @@ chkSortSuccDescending=0
 * All modules of a feature shall have the same version. E.g., the if `cptResourceDemand_bas.bas` gets an upgrade then its associated `cptResourceDemand_frm.frm` should receive a version bump as well.
 * Commits in support of Issue closure should in the format `Issue #123 - ` (note spacing)
 * We will follow the [Semantic Versioning](https://semver.org) strategy: `[0-9]+.[0-9]+.[0-9]+` = `[major].[minor].[patch]`
-* All pushes to `master` trigger a version release based on commit message prefixes: `fix:` will bump the [patch]; `feat:` will bump the [minor]; and `feat!:` will bump the [major]. Prefix only when appropriate. Acceptable: `Issue #123 - fix: yadda yadda...`
+* All pushes to `master` trigger a version release based on commit message prefixes: `fix:` will bump the [patch]; `feat:` will bump the [minor]; and `feat!:` will bump the [major]. Prefix only when appropriate. It is acceptable to mix prefixes, e.g.: `Issue #123 - fix: yadda yadda...`
 
 [ [top](#contents) ]
 ## Releases
