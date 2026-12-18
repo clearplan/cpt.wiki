@@ -92,7 +92,9 @@ chkSortSuccDescending=0
 [ [top](#contents) ]
 ## Version Control
 * All modules of a feature shall have the same version. E.g., the if `cptResourceDemand_bas.bas` gets an upgrade then its associated `cptResourceDemand_frm.frm` should receive a version bump as well.
+* Commits in support of Issue closure should in the format `Issue #123 - ` (note spacing)
 * We will follow the [Semantic Versioning](https://semver.org) strategy: `[0-9]+.[0-9]+.[0-9]+` = `[major].[minor].[patch]`
+* All pushes to `master` trigger a version release based on commit message prefixes: `fix:` will bump the [patch]; `feat:` will bump the [minor]; and `feat!:` will bump the [major]. Prefix only when appropriate. Acceptable: `Issue #123 - fix: yadda yadda...`
 
 [ [top](#contents) ]
 ## Releases
