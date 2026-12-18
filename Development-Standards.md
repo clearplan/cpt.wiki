@@ -105,7 +105,7 @@ chkSortSuccDescending=0
 [ [top](#contents) ]
 ## Branching
 
-`<-- this section wip -->`
+`<-- ignore this section -->`
 
 After a release (at an offsite) the `master` branch is locked down for `feature` improvements; only `hotfix` branches are merged into `master`; the `develop` branch becomes the next release candidate; new features are developed in their own branch and merged into the next release branch upon review and approval by stakeholders.
 1. Branch `master` shall only be modified by pulling from branch `develop`. The `master` and `develop` branches are the only two long-running branches.
@@ -131,13 +131,13 @@ After a release (at an offsite) the `master` branch is locked down for `feature`
    1. Manually update `CurrentVersions.xml` **and stage it**. 
    1. Commit your changes to the working directory, adding a descriptive commit comment. example:
  
-        `git commit -m 'issue #30 resolved - now it does the dishes too'`
+        `git commit -m 'Issue #30 - resolved - now it does the dishes too'`
    1. **Close Session** to remove project-related modules from Global.MPT.
    1. Submit a pull request to review before merging 'up' the chain.
 
 [ [top](#contents) ]
 ## Upgrades
 1. 'Upgrade' is any upgrade, update, hotfix, etc. All basically involve a remove/replace of a CodeModule (whether *.bas, *.frm, or *.cls). The rare exception would be `ThisProject_cls.cls` which must be handled very carefully.
-1. Upgrades can be applied to everything except `cptUpgrades_frm.frm`. Update `cptUpgrades_frm.frm` using `cptPatch_bas.bas` or by prompting the user to re-run `cptSteup()`.
+1. Since the Upgrade form (`cptUpgrades_frm.frm`) cannot upgrade itself, it is automatically upgraded whenever the user clicks 'check for upgrades.'
 
 [ [top](#contents) ]
